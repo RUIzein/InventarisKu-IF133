@@ -1,0 +1,27 @@
+<div class="page-head">
+  <div>
+    <small class="crumb">KELOMPOK</small>
+    <h2>👥 Tim Pengembang</h2>
+    <p>Anggota kelompok Tugas 5 IF133 — nama diisi menyusul.</p>
+  </div>
+</div>
+
+<div class="card page-card pengguna-card" *ngIf="pengguna">
+  <span class="avatar besar">{{ inisial(pengguna.namaLengkap) }}</span>
+  <div class="grow">
+    <small>SEDANG LOGIN SEBAGAI</small>
+    <b>{{ pengguna.namaLengkap }}</b>
+    <span class="badge">{{ pengguna.role }}</span>
+    <span class="username">username: {{ pengguna.username }}</span>
+  </div>
+  <span class="status">● Online</span>
+</div>
+
+<section class="tim-grid">
+  <div class="card tim-card" *ngFor="let a of anggota">
+    <span class="tim-avatar" [style.background]="'linear-gradient(135deg,' + a.warna + ',#1e3a8a)'">{{ inisial(a.nama) }}</span>
+    <b>{{ a.nama }}</b>
+    <span class="peran" [style.color]="a.warna">{{ a.ikon }} {{ a.peran }}</span>
+    <p>{{ a.tugas }}</p>
+  </div>
+</section>
