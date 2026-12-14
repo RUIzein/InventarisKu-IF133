@@ -1,0 +1,23 @@
+.form-kategori { margin-bottom: 20px; }
+.form-row { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.form-row .grow { flex: 1; min-width: 220px; }
+.form-row label { margin-top: 0; }
+.form-actions { display: flex; gap: 10px; }
+.form-actions button { padding: 12px 22px; border-radius: 12px; }
+.kategori-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.kategori-card { animation: fadeUp .55s ease both; transition: transform .2s ease, box-shadow .2s ease; }
+.kategori-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(15,23,42,.13); }
+.kategori-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.kategori-head .grow { flex: 1; min-width: 0; }
+.kategori-head b { display: block; font-size: 17px; }
+.kategori-head small { color: #94a3b8; }
+.kategori-ikon {
+  width: 52px; height: 52px; font-size: 24px; flex: none; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+.kategori-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; text-align: center; }
+.kategori-stats b { display: block; font-size: 16px; }
+.kategori-stats small { color: #94a3b8; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.kategori-actions { display: flex; gap: 8px; }
+.kategori-actions button { flex: 1; padding: 9px; border-radius: 10px; font-size: 13px; }
+@media (max-width: 980px) { .kategori-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,57 @@
+<div class="page-head">
+  <div>
+    <small class="crumb">INVENTARIS</small>
+    <h2>🏷️ Kategori</h2>
+    <p>{{ kategori.length }} kategori · {{ totalProduk }} produk terdaftar</p>
+  </div>
+</div>
+
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p class="success" *ngIf="suksesMessage">✓ {{ suksesMessage }}</p>
+<p class="loading" *ngIf="loading">⏳ Memuat data dari API...</p>
+
+<div class="card page-card form-kategori">
+  <h3>{{ editId ? '✏️ Ubah Kategori' : '＋ Tambah Kategori' }}</h3>
+  <form (ngSubmit)="simpan()" #formRef="ngForm">
+    <div class="form-row">
+      <div class="grow">
+        <label for="nama">Nama Kategori *</label>
+        <input id="nama" name="nama" [(ngModel)]="form.nama" required minlength="2" maxlength="100" placeholder="mis. Elektronik">
+      </div>
+      <div class="grow">
+        <label for="deskripsi">Deskripsi</label>
+        <input id="deskripsi" name="deskripsi" [(ngModel)]="form.deskripsi" maxlength="255" placeholder="mis. Perangkat elektronik kantor">
+      </div>
+      <div class="form-actions">
+        <button type="button" class="secondary" *ngIf="editId" (click)="batalUbah()">Batal</button>
+        <button type="submit" [disabled]="formRef.invalid || menyimpan">
+          {{ menyimpan ? 'Menyimpan...' : (editId ? 'Simpan Perubahan' : 'Tambah') }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<section class="kategori-grid" *ngIf="!loading">
+  <div class="card kategori-card" *ngFor="let k of kategori; let i = index">
+    <div class="kategori-head">
+      <span class="kategori-ikon" [style.background]="warnaKategori(i) + '22'">{{ ikonKategori(k.nama) }}</span>
+      <div class="grow">
+        <b>{{ k.nama }}</b>
+        <small>{{ k.deskripsi || 'Tanpa deskripsi' }}</small>
+      </div>
+      <span class="badge">{{ persenProduk(k) }}%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" [style.width.%]="persenProduk(k)" [style.background]="warnaKategori(i)"></div></div>
+    <div class="kategori-stats">
+      <div><b>{{ k.jumlahProduk }}</b><small>Produk</small></div>
+      <div><b>{{ stokKategori(k.id) }}</b><small>Unit Stok</small></div>
+      <div><b>{{ nilaiKategori(k.id) | currency:'IDR':'symbol':'1.0-0':'id' }}</b><small>Nilai Stok</small></div>
+    </div>
+    <div class="kategori-actions">
+      <button class="secondary" (click)="mulaiUbah(k)">✏️ Ubah</button>
+      <button class="danger" (click)="hapus(k)">🗑️ Hapus</button>
+    </div>
+  </div>
+  <p class="empty" *ngIf="kategori.length === 0">Belum ada kategori. Tambahkan lewat form di atas.</p>
+</section>
