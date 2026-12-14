@@ -1,0 +1,39 @@
+<main class="container">
+  <div class="card form-card">
+    <h2>{{ judul }}</h2>
+    <p class="subtitle">Isi data produk di bawah ini, lalu klik Simpan.</p>
+
+    <form (ngSubmit)="onSubmit()" #formRef="ngForm">
+      <label for="nama">Nama Produk *</label>
+      <input id="nama" name="nama" [(ngModel)]="form.nama" required minlength="2">
+
+      <label for="kode">Kode Produk *</label>
+      <input id="kode" name="kode" [(ngModel)]="form.kode" required minlength="2" placeholder="mis. ELK-003">
+
+      <label for="kategori">Kategori *</label>
+      <select id="kategori" name="kategoriId" [(ngModel)]="form.kategoriId" required>
+        <option [ngValue]="0" disabled>-- Pilih kategori --</option>
+        <option *ngFor="let k of kategori" [ngValue]="k.id">{{ k.nama }}</option>
+      </select>
+
+      <div class="grid"><div><label for="stok">Stok *</label>
+      <input id="stok" name="stok" type="number" min="0" [(ngModel)]="form.stok" required>
+
+      </div><div><label for="harga">Harga (Rp) *</label>
+      <input id="harga" name="harga" type="number" min="0" [(ngModel)]="form.harga" required>
+
+      </div></div>
+      <label for="deskripsi">Deskripsi</label>
+      <textarea id="deskripsi" name="deskripsi" rows="3" [(ngModel)]="form.deskripsi"></textarea>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="buttons">
+        <button type="button" class="secondary" (click)="batal()">Batal</button>
+        <button type="submit" [disabled]="formRef.invalid || form.kategoriId === 0 || loading">
+          {{ loading ? 'Menyimpan...' : 'Simpan' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</main>

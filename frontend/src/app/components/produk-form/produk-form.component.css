@@ -1,0 +1,8 @@
+.container { max-width: 640px; margin: 44px auto 56px; padding: 0 20px; }
+.form-card { padding: 34px 36px; }
+.form-card h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.form-card .subtitle { color: #64748b; margin: 6px 0 8px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.buttons { display: flex; justify-content: flex-end; gap: 12px; margin-top: 30px; }
+.buttons button { padding: 12px 26px; border-radius: 12px; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
