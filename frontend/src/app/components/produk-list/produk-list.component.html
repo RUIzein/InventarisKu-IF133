@@ -1,0 +1,134 @@
+<div class="page-head">
+  <div>
+    <small class="crumb">INVENTARIS</small>
+    <h2>Dashboard Produk</h2>
+    <p>Kelola, pantau, dan selesaikan kebutuhan stok barang.</p>
+  </div>
+  <button class="btn-tambah" (click)="tambah()">＋ Tambah Produk</button>
+</div>
+
+<section class="stats">
+  <div class="stat"><span class="stat-icon teal">🗂️</span><div class="stat-body"><small>Total Produk</small><b>{{ animProduk }}</b></div>
+    <svg class="spark" viewBox="0 0 90 34"><polyline [attr.points]="sparkProduk" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+  <div class="stat"><span class="stat-icon green">✓</span><div class="stat-body"><small>Stok Aman</small><b>{{ jumlahAman }} <em class="up">{{ persenStokSehat }}%</em></b></div>
+    <svg class="spark" viewBox="0 0 90 34"><polyline [attr.points]="sparkStok" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+  <div class="stat"><span class="stat-icon amber">🏷️</span><div class="stat-body"><small>Kategori</small><b>{{ kategori.length }}</b></div>
+    <svg class="spark" viewBox="0 0 90 34"><polyline [attr.points]="sparkKategori" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+  <div class="stat"><span class="stat-icon rose">!</span><div class="stat-body"><small>Stok Rendah</small><b>{{ stokRendah }} <em class="down" *ngIf="produk.length">{{ 100 - persenStokSehat }}%</em></b></div>
+    <svg class="spark" viewBox="0 0 90 34"><polyline [attr.points]="sparkNilai" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+</section>
+
+<section class="charts" *ngIf="!loading && produk.length">
+  <div class="card chart-card">
+    <div class="chart-head"><h3>Nilai Inventaris per Kategori</h3><span class="chip-select">Semua Kategori ⌄</span></div>
+    <svg viewBox="0 0 560 200" class="linechart">
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2563eb" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <line x1="14" y1="50" x2="546" y2="50" stroke="#eef2f7"/>
+      <line x1="14" y1="100" x2="546" y2="100" stroke="#eef2f7"/>
+      <line x1="14" y1="150" x2="546" y2="150" stroke="#eef2f7"/>
+      <polygon [attr.points]="areaNilai" fill="url(#areaGrad)"/>
+      <polyline [attr.points]="garisNilai" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <div class="axis"><span *ngFor="let k of perKategori">{{ k.nama }}</span></div>
+    <div class="nilai-total">Total nilai inventaris <b>{{ animNilai | currency:'IDR':'symbol':'1.0-0':'id' }}</b></div>
+  </div>
+
+  <div class="card chart-card">
+    <h3>Produk per Kategori</h3>
+    <div class="donut-wrap">
+      <svg viewBox="0 0 180 180" class="donut">
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#eef2f7" stroke-width="26"></circle>
+        <circle *ngFor="let seg of donut" cx="90" cy="90" r="70" fill="none"
+                [attr.stroke]="seg.warna" stroke-width="26"
+                [attr.stroke-dasharray]="seg.dash" [attr.stroke-dashoffset]="seg.offset"
+                transform="rotate(-90 90 90)"></circle>
+        <text x="90" y="88" text-anchor="middle" class="donut-total">{{ totalStok }}</text>
+        <text x="90" y="108" text-anchor="middle" class="donut-label">Total Stok</text>
+      </svg>
+      <ul class="legend">
+        <li *ngFor="let k of perKategori">
+          <span class="dot" [style.background]="k.warna"></span>
+          <span class="legend-nama">{{ k.nama }}</span>
+          <b>{{ k.stok }}</b><small>{{ k.persen }}%</small>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="chips">
+  <button [class.on]="filterMode==='semua'" (click)="filterMode='semua'">▦ Semua produk <span>{{ produk.length }}</span></button>
+  <button [class.on]="filterMode==='aman'" (click)="filterMode='aman'">✓ Stok aman <span>{{ jumlahAman }}</span></button>
+  <button [class.on]="filterMode==='rendah'" (click)="filterMode='rendah'">⚠️ Stok rendah <span>{{ stokRendah }}</span></button>
+  <select [(ngModel)]="kategoriId" (change)="muatProduk()">
+    <option [ngValue]="undefined">Semua Kategori</option>
+    <option *ngFor="let k of kategori" [ngValue]="k.id">{{ k.nama }}</option>
+  </select>
+</div>
+
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p class="loading" *ngIf="loading">⏳ Memuat data dari API...</p>
+
+<div class="card table-card" *ngIf="!loading">
+  <table>
+    <thead>
+      <tr><th>Kode</th><th>Nama Produk</th><th>Kategori</th><th>Stok</th><th>Harga</th><th>Status</th><th>Aksi</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of produkTampil">
+        <td><a class="kode-link">{{ item.kode }}</a></td>
+        <td class="nama-produk" (click)="bukaDetail(item)"><span class="prod-ikon">{{ ikonKategori(item.kategoriNama) }}</span><span class="nama-link">{{ item.nama }}</span></td>
+        <td>{{ item.kategoriNama }}</td>
+        <td><b>{{ item.stok }}</b></td>
+        <td class="harga">{{ item.harga | currency:'IDR':'symbol':'1.0-0':'id' }}</td>
+        <td><span class="status" [class.rendah]="item.stok <= 15">{{ item.stok <= 15 ? 'Stok Rendah' : 'Aman' }}</span></td>
+        <td class="actions">
+          <button class="secondary" (click)="bukaDetail(item)">👁️ Detail</button>
+          <button class="secondary" (click)="ubah(item.id)">✏️ Ubah</button>
+          <button class="danger" (click)="hapus(item)">🗑️ Hapus</button>
+        </td>
+      </tr>
+      <tr *ngIf="produkTampil.length === 0">
+        <td colspan="7" class="empty">Tidak ada produk pada filter ini.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <div class="modal-backdrop" *ngIf="detail" (click)="tutupDetail()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="tutupDetail()">✕</button>
+      <div class="modal-head">
+        <span class="modal-ikon">{{ ikonKategori(detail.kategoriNama) }}</span>
+        <div>
+          <h3>{{ detail.nama }}</h3>
+          <span class="kode-link">{{ detail.kode }}</span>
+          <span class="badge">{{ detail.kategoriNama }}</span>
+          <span class="status" [class.rendah]="detail.stok <= 15">{{ detail.stok <= 15 ? 'Stok Rendah' : 'Stok Aman' }}</span>
+        </div>
+      </div>
+      <p class="modal-deskripsi" *ngIf="detail.deskripsi">{{ detail.deskripsi }}</p>
+      <div class="detail-grid">
+        <div class="detail-item"><small>Stok Tersedia</small><b>{{ detail.stok }} unit</b></div>
+        <div class="detail-item"><small>Harga Satuan</small><b>{{ detail.harga | currency:'IDR':'symbol':'1.0-0':'id' }}</b></div>
+        <div class="detail-item"><small>Nilai Stok</small><b>{{ nilaiDetail | currency:'IDR':'symbol':'1.0-0':'id' }}</b></div>
+        <div class="detail-item"><small>Kategori</small><b>{{ detail.kategoriNama }}</b></div>
+        <div class="detail-item"><small>Tanggal Dibuat</small><b>{{ detail.dibuatPada | date:'dd MMM yyyy' }}</b></div>
+        <div class="detail-item"><small>ID Produk</small><b>#{{ detail.id }}</b></div>
+      </div>
+      <div class="detail-stok">
+        <div class="bar-head"><span>Level stok dibanding stok terbanyak</span><b>{{ persenStokDetail }}%</b></div>
+        <div class="bar-track big"><div class="bar-fill" [style.width.%]="persenStokDetail"></div></div>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary" (click)="tutupDetail()">Tutup</button>
+        <button class="danger" (click)="hapus(detail); tutupDetail()">🗑️ Hapus</button>
+        <button (click)="ubah(detail.id)">✏️ Ubah Produk</button>
+      </div>
+    </div>
+  </div>
