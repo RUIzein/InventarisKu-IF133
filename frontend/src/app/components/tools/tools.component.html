@@ -1,0 +1,52 @@
+<div class="page-head">
+  <div>
+    <small class="crumb">SISTEM</small>
+    <h2>🛠️ Tools Inventaris</h2>
+    <p>Alat bantu hitung dan cek kondisi stok barang.</p>
+  </div>
+</div>
+
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p class="loading" *ngIf="loading">⏳ Memuat data dari API...</p>
+
+<section class="grid-2" *ngIf="!loading">
+  <div class="card page-card">
+    <h3>🧮 Kalkulator Nilai Stok</h3>
+    <label for="produk">Pilih Produk</label>
+    <select id="produk" [(ngModel)]="produkId">
+      <option *ngFor="let p of produk" [ngValue]="p.id">{{ p.nama }} ({{ p.kode }}) — stok {{ p.stok }}</option>
+    </select>
+    <label for="jumlah">Jumlah (unit)</label>
+    <input id="jumlah" type="number" min="0" [(ngModel)]="jumlah">
+    <div class="hasil" *ngIf="terpilih">
+      <small>Harga satuan {{ terpilih.harga | currency:'IDR':'symbol':'1.0-0':'id' }} × {{ jumlah || 0 }} unit</small>
+      <b>{{ nilaiHitung | currency:'IDR':'symbol':'1.0-0':'id' }}</b>
+      <span class="status" *ngIf="cukupStok">✓ Stok mencukupi (tersedia {{ terpilih.stok }})</span>
+      <span class="status rendah" *ngIf="!cukupStok">⚠️ Melebihi stok tersedia ({{ terpilih.stok }})</span>
+    </div>
+  </div>
+
+  <div class="card page-card">
+    <h3>✅ Kesehatan Stok</h3>
+    <div class="sehat-angka">{{ persenSehat }}%</div>
+    <div class="bar-track big"><div class="bar-fill health-fill" [style.width.%]="persenSehat"></div></div>
+    <p class="sehat-info">
+      {{ produk.length - stokRendah.length }} dari {{ produk.length }} produk stoknya aman.
+      <span *ngIf="stokRendah.length">⚠️ {{ stokRendah.length }} produk stok rendah:
+        <b *ngFor="let p of stokRendah; let last = last">{{ p.nama }} ({{ p.stok }}){{ last ? '' : ', ' }}</b>
+      </span>
+    </p>
+    <div class="detail-grid">
+      <div class="detail-item"><small>Total Produk</small><b>{{ produk.length }}</b></div>
+      <div class="detail-item"><small>Nilai Inventaris</small><b>{{ totalNilai | currency:'IDR':'symbol':'1.0-0':'id' }}</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="card page-card export-card" *ngIf="!loading">
+  <div class="grow">
+    <h3>⬇️ Export Data Produk</h3>
+    <p>Unduh seluruh data produk ({{ produk.length }} baris) sebagai file CSV untuk dibuka di Excel atau Google Sheets.</p>
+  </div>
+  <button class="btn-tambah" (click)="exportExcel()">Export Excel</button>
+</div>
