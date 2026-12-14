@@ -1,0 +1,66 @@
+<div class="page-head">
+  <div>
+    <small class="crumb">INVENTARIS</small>
+    <h2>📊 Laporan Inventaris</h2>
+    <p>Ringkasan per {{ tanggal | date:'dd MMMM yyyy' }} · data langsung dari API</p>
+  </div>
+  <div class="head-actions no-print">
+    <button class="secondary" (click)="exportExcel()">⬇️ Export Excel</button>
+    <button class="btn-tambah" (click)="cetak()">🖨️ Cetak</button>
+  </div>
+</div>
+
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p class="loading" *ngIf="loading">⏳ Memuat data dari API...</p>
+
+<section class="stats" *ngIf="!loading">
+  <div class="stat"><span class="stat-icon teal">🗂️</span><div class="stat-body"><small>Total Produk</small><b>{{ totalProduk }}</b></div></div>
+  <div class="stat"><span class="stat-icon indigo">📦</span><div class="stat-body"><small>Total Stok</small><b>{{ totalStok }} unit</b></div></div>
+  <div class="stat"><span class="stat-icon amber">🏷️</span><div class="stat-body"><small>Kategori</small><b>{{ kategori.length }}</b></div></div>
+  <div class="stat"><span class="stat-icon rose">💰</span><div class="stat-body"><small>Nilai Inventaris</small><b>{{ totalNilai | currency:'IDR':'symbol':'1.0-0':'id' }}</b></div></div>
+</section>
+
+<div class="card page-card" *ngIf="!loading">
+  <h3>💰 Nilai Inventaris per Kategori</h3>
+  <table>
+    <thead>
+      <tr><th>Kategori</th><th>Produk</th><th>Stok</th><th>Nilai</th><th style="width:34%">Kontribusi</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let k of perKategori">
+        <td><span class="dot" [style.background]="k.warna"></span> <b>{{ k.nama }}</b></td>
+        <td>{{ k.jumlah }}</td>
+        <td>{{ k.stok }} unit</td>
+        <td class="harga">{{ k.nilai | currency:'IDR':'symbol':'1.0-0':'id' }}</td>
+        <td>
+          <div class="bar-head"><span></span><b>{{ k.persen }}%</b></div>
+          <div class="bar-track"><div class="bar-fill" [style.width.%]="k.persen" [style.background]="k.warna"></div></div>
+        </td>
+      </tr>
+      <tr class="total-row">
+        <td><b>Total Keseluruhan</b></td>
+        <td><b>{{ totalProduk }}</b></td>
+        <td><b>{{ totalStok }} unit</b></td>
+        <td class="harga"><b>{{ totalNilai | currency:'IDR':'symbol':'1.0-0':'id' }}</b></td>
+        <td><b>100%</b></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card page-card stok-rendah-card" *ngIf="!loading">
+  <h3>⚠️ Daftar Stok Rendah (≤ 15 unit) — {{ stokRendah.length }} produk</h3>
+  <table *ngIf="stokRendah.length">
+    <thead><tr><th>Kode</th><th>Nama Produk</th><th>Kategori</th><th>Stok</th><th>Harga</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let p of stokRendah">
+        <td><a class="kode-link">{{ p.kode }}</a></td>
+        <td class="nama-produk">{{ p.nama }}</td>
+        <td><span class="badge">{{ p.kategoriNama }}</span></td>
+        <td><span class="status rendah">{{ p.stok }} unit</span></td>
+        <td class="harga">{{ p.harga | currency:'IDR':'symbol':'1.0-0':'id' }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="empty" *ngIf="!stokRendah.length">✓ Semua stok aman, tidak ada produk dengan stok rendah.</p>
+</div>

@@ -1,0 +1,5 @@
+.head-actions { display: flex; gap: 10px; }
+.head-actions button { padding: 13px 22px; border-radius: 12px; font-size: 14.5px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; }
+.total-row td { background: linear-gradient(90deg, #f0fdfa, #eef2ff); border-top: 2px solid #e2e8f0; }
+.stok-rendah-card { margin-top: 20px; }
