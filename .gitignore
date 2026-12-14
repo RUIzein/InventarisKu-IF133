@@ -1,0 +1,16 @@
+# .NET
+**/bin/
+**/obj/
+*.db
+*.db-shm
+*.db-wal
+# Node / Angular
+**/node_modules/
+**/dist/
+.angular/
+# Rahasia lokal — jangan commit
+backend/appsettings.Development.json
+.env
+# OS / editor
+.DS_Store
+.vscode/
