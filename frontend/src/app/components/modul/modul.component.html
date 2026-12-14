@@ -1,0 +1,20 @@
+<div class="page-head">
+  <div>
+    <small class="crumb">SISTEM</small>
+    <h2>🧩 Modul Aplikasi</h2>
+    <p>{{ modul.length }} modul fitur InventarisKu, semuanya aktif.</p>
+  </div>
+</div>
+
+<section class="modul-grid">
+  <div class="card modul-card" *ngFor="let m of modul">
+    <div class="modul-head">
+      <span class="modul-ikon" [style.background]="m.warna + '22'">{{ m.ikon }}</span>
+      <span class="status">● Aktif</span>
+    </div>
+    <b>{{ m.nama }}</b>
+    <p>{{ m.deskripsi }}</p>
+    <a *ngIf="m.link" class="modul-link" [routerLink]="m.link" [style.color]="m.warna">{{ m.linkLabel }} →</a>
+    <a *ngIf="!m.link" class="modul-link" [href]="swaggerUrl" target="_blank" rel="noopener" [style.color]="m.warna">{{ m.linkLabel }} ↗</a>
+  </div>
+</section>
