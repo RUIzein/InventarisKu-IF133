@@ -1,0 +1,43 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-brand">
+      <span class="logo">📦</span>
+      <div><b>InventarisKu</b><small>Sistem Inventaris</small></div>
+    </div>
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">▦ Dashboard <span class="count">{{ jumlahProduk }}</span></a>
+      <a routerLink="/produk" routerLinkActive="active">🗂️ Produk</a>
+      <a routerLink="/kategori" routerLinkActive="active">🏷️ Kategori</a>
+      <a routerLink="/laporan" routerLinkActive="active">📊 Laporan</a>
+      <a routerLink="/tim" routerLinkActive="active">👥 Tim</a>
+      <a routerLink="/modul" routerLinkActive="active">🧩 Modul</a>
+      <a routerLink="/tools" routerLinkActive="active">🛠️ Tools</a>
+      <a routerLink="/pengaturan" routerLinkActive="active">⚙️ Pengaturan</a>
+    </nav>
+    <div class="side-help">
+      <b>🎧 Butuh bantuan?</b>
+      <p>Hubungi administrator untuk dukungan.</p>
+      <button (click)="tambah()">＋ Tambah Produk</button>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar2">
+      <div class="searchbox">
+        <span>🔍</span>
+        <input placeholder="Cari produk, kode, atau kata kunci..." [(ngModel)]="kataKunci" (keyup.enter)="cari()">
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="top-user">
+        <span class="bell">🔔</span>
+        <span class="avatar">{{ inisial }}</span>
+        <b>{{ namaPengguna }}</b>
+        <button class="secondary" (click)="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
