@@ -1,0 +1,33 @@
+.login-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background:
+    radial-gradient(700px 420px at 15% 10%, rgba(45,212,191,.45), transparent 60%),
+    radial-gradient(700px 420px at 90% 90%, rgba(99,102,241,.5), transparent 60%),
+    linear-gradient(135deg, #0f172a, #134e4a);
+}
+.login-card {
+  display: grid; grid-template-columns: 1fr 1fr; width: 860px; max-width: 96vw;
+  background: #fff; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0,0,0,.45);
+}
+.login-side {
+  padding: 44px 40px; color: #fff;
+  background: linear-gradient(160deg, #0d9488, #0f766e 45%, #1e3a8a);
+}
+.logo {
+  width: 64px; height: 64px; font-size: 32px; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 18px;
+}
+.login-side h1 { margin: 22px 0 10px; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+.login-side p { color: rgba(255,255,255,.85); line-height: 1.6; margin: 0 0 26px; }
+.login-side ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 14px; }
+.login-form { padding: 44px 40px; }
+.login-form h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.subtitle { color: #64748b; margin: 6px 0 10px; }
+.login-form button { width: 100%; margin-top: 26px; padding: 13px; font-size: 15px; border-radius: 12px; }
+.hint { margin-top: 22px; font-size: 13px; color: #94a3b8; text-align: center; }
+@media (max-width: 720px) { .login-card { grid-template-columns: 1fr; } .login-side { display: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+.login-card { animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both; }
+.logo { animation: floaty 5s ease-in-out infinite; }

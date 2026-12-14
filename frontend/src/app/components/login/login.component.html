@@ -1,0 +1,29 @@
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-side">
+      <div class="logo">📦</div>
+      <h1>InventarisKu</h1>
+      <p>Kelola stok barang kantor dan gudang dalam satu tempat. Cepat, rapi, dan terpantau.</p>
+      <ul>
+        <li>✓ Data produk &amp; kategori terpusat</li>
+        <li>✓ Login aman dengan token JWT</li>
+        <li>✓ Pencarian dan filter real-time</li>
+      </ul>
+    </div>
+    <div class="login-form">
+      <h2>Selamat datang 👋</h2>
+      <p class="subtitle">Masuk untuk mengelola inventaris barang</p>
+      <form (ngSubmit)="onSubmit()" #form="ngForm">
+        <label for="username">Username</label>
+        <input id="username" name="username" [(ngModel)]="username" required autocomplete="username" placeholder="mis. admin">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" [(ngModel)]="password" required autocomplete="current-password" placeholder="••••••••">
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <button type="submit" [disabled]="form.invalid || loading">
+          {{ loading ? 'Memproses...' : 'Login →' }}
+        </button>
+      </form>
+      <p class="hint">Akun demo: <b>admin</b> / <b>admin123</b></p>
+    </div>
+  </div>
+</div>
