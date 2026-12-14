@@ -1,0 +1,80 @@
+<div class="page-head">
+  <div>
+    <small class="crumb">INVENTARIS</small>
+    <h2>🗂️ Produk</h2>
+    <p>{{ produk.length }} produk · {{ totalStok }} unit stok · nilai {{ totalNilai | currency:'IDR':'symbol':'1.0-0':'id' }}</p>
+  </div>
+  <button class="btn-tambah" (click)="tambah()">＋ Tambah Produk</button>
+</div>
+
+<div class="filters card">
+  <input placeholder="🔍  Cari nama atau kode produk..." [(ngModel)]="search" (keyup.enter)="muatProduk()">
+  <select [(ngModel)]="kategoriId" (change)="muatProduk()">
+    <option [ngValue]="undefined">Semua Kategori</option>
+    <option *ngFor="let k of kategori" [ngValue]="k.id">{{ k.nama }}</option>
+  </select>
+  <button class="secondary" (click)="muatProduk()">Cari</button>
+</div>
+
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p class="loading" *ngIf="loading">⏳ Memuat data dari API...</p>
+
+<div class="card table-card" *ngIf="!loading">
+  <table>
+    <thead>
+      <tr><th>Kode</th><th>Nama Produk</th><th>Kategori</th><th>Stok</th><th>Harga</th><th>Nilai Stok</th><th>Status</th><th>Aksi</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of produk">
+        <td><a class="kode-link">{{ item.kode }}</a></td>
+        <td class="nama-produk" (click)="bukaDetail(item)"><span class="prod-ikon">{{ ikonKategori(item.kategoriNama) }}</span><span class="nama-link">{{ item.nama }}</span></td>
+        <td><span class="badge">{{ item.kategoriNama }}</span></td>
+        <td><b>{{ item.stok }}</b></td>
+        <td class="harga">{{ item.harga | currency:'IDR':'symbol':'1.0-0':'id' }}</td>
+        <td>{{ item.stok * item.harga | currency:'IDR':'symbol':'1.0-0':'id' }}</td>
+        <td><span class="status" [class.rendah]="item.stok <= 15">{{ item.stok <= 15 ? 'Stok Rendah' : 'Aman' }}</span></td>
+        <td class="actions">
+          <button class="secondary" (click)="bukaDetail(item)">👁️ Detail</button>
+          <button class="secondary" (click)="ubah(item.id)">✏️ Ubah</button>
+          <button class="danger" (click)="hapus(item)">🗑️ Hapus</button>
+        </td>
+      </tr>
+      <tr *ngIf="produk.length === 0">
+        <td colspan="8" class="empty">Tidak ada produk yang cocok. Klik "Tambah Produk" untuk menambah data.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-backdrop" *ngIf="detail" (click)="tutupDetail()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="tutupDetail()">✕</button>
+    <div class="modal-head">
+      <span class="modal-ikon">{{ ikonKategori(detail.kategoriNama) }}</span>
+      <div>
+        <h3>{{ detail.nama }}</h3>
+        <span class="kode-link">{{ detail.kode }}</span>
+        <span class="badge">{{ detail.kategoriNama }}</span>
+        <span class="status" [class.rendah]="detail.stok <= 15">{{ detail.stok <= 15 ? 'Stok Rendah' : 'Stok Aman' }}</span>
+      </div>
+    </div>
+    <p class="modal-deskripsi" *ngIf="detail.deskripsi">{{ detail.deskripsi }}</p>
+    <div class="detail-grid">
+      <div class="detail-item"><small>Stok Tersedia</small><b>{{ detail.stok }} unit</b></div>
+      <div class="detail-item"><small>Harga Satuan</small><b>{{ detail.harga | currency:'IDR':'symbol':'1.0-0':'id' }}</b></div>
+      <div class="detail-item"><small>Nilai Stok</small><b>{{ nilaiDetail | currency:'IDR':'symbol':'1.0-0':'id' }}</b></div>
+      <div class="detail-item"><small>Kategori</small><b>{{ detail.kategoriNama }}</b></div>
+      <div class="detail-item"><small>Tanggal Dibuat</small><b>{{ detail.dibuatPada | date:'dd MMM yyyy' }}</b></div>
+      <div class="detail-item"><small>ID Produk</small><b>#{{ detail.id }}</b></div>
+    </div>
+    <div class="detail-stok">
+      <div class="bar-head"><span>Level stok dibanding stok terbanyak</span><b>{{ persenStokDetail }}%</b></div>
+      <div class="bar-track big"><div class="bar-fill" [style.width.%]="persenStokDetail"></div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="secondary" (click)="tutupDetail()">Tutup</button>
+      <button class="danger" (click)="hapus(detail); tutupDetail()">🗑️ Hapus</button>
+      <button (click)="ubah(detail.id)">✏️ Ubah Produk</button>
+    </div>
+  </div>
+</div>
