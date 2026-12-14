@@ -1,0 +1,21 @@
+.info-list { display: grid; gap: 4px; }
+.info-list > div {
+  display: flex; justify-content: space-between; align-items: center; gap: 18px;
+  padding: 11px 2px; border-bottom: 1px solid #eef2f7;
+}
+.info-list > div:last-child { border-bottom: none; }
+.info-list small { color: #94a3b8; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.mono { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #2563eb; }
+.toggle-row {
+  display: flex; align-items: center; gap: 18px; padding: 16px 0;
+  border-bottom: 1px solid #eef2f7;
+}
+.toggle-row .grow { flex: 1; }
+.toggle-row b { display: block; }
+.toggle-row small { color: #94a3b8; line-height: 1.55; display: block; margin-top: 3px; }
+.catatan { color: #64748b; font-size: 13.5px; line-height: 1.6; }
+.sesi-card { display: flex; align-items: center; gap: 22px; margin-top: 16px; }
+.sesi-card .grow { flex: 1; }
+.sesi-card h3 { margin-bottom: 6px; }
+.sesi-card p { color: #64748b; margin: 0; }
+.btn-logout { padding: 13px 30px; border-radius: 12px; font-size: 15px; }

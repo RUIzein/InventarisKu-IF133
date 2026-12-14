@@ -1,0 +1,62 @@
+<div class="page-head">
+  <div>
+    <small class="crumb">SISTEM</small>
+    <h2>⚙️ Pengaturan</h2>
+    <p>Info aplikasi, preferensi tampilan, dan sesi login.</p>
+  </div>
+  <span class="success" *ngIf="tersimpan">✓ Preferensi tersimpan</span>
+</div>
+
+<section class="grid-2">
+  <div class="card page-card">
+    <h3>ℹ️ Informasi Aplikasi &amp; API</h3>
+    <div class="info-list">
+      <div><small>Nama Aplikasi</small><b>📦 InventarisKu</b></div>
+      <div><small>Versi</small><b>{{ versi }}</b></div>
+      <div><small>Frontend</small><b>Angular 17</b></div>
+      <div><small>Backend</small><b>ASP.NET Core Web API</b></div>
+      <div><small>Base URL API</small><b class="mono">{{ apiUrl }}</b></div>
+      <div><small>Dokumentasi API</small><a class="mono" [href]="swaggerUrl" target="_blank" rel="noopener">{{ swaggerUrl }} ↗</a></div>
+    </div>
+  </div>
+
+  <div class="card page-card">
+    <h3>🎨 Preferensi Tampilan</h3>
+    <div class="toggle-row">
+      <div class="grow">
+        <b>Animasi antarmuka</b>
+        <small>Animasi masuk kartu, diagram, dan efek hover di seluruh halaman.</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" [(ngModel)]="animasi" (change)="ubahAnimasi()">
+        <span class="track"></span>
+      </label>
+    </div>
+    <div class="toggle-row">
+      <div class="grow">
+        <b>Mode ringkas tabel</b>
+        <small>Baris tabel dan kartu lebih rapat, muat lebih banyak data.</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" [(ngModel)]="ringkas" (change)="ubahRingkas()">
+        <span class="track"></span>
+      </label>
+    </div>
+    <p class="catatan">Preferensi disimpan di browser (localStorage) dan langsung diterapkan, termasuk di halaman ini. Contoh tabel mode ringkas:</p>
+    <table>
+      <thead><tr><th>Contoh</th><th>Nilai</th></tr></thead>
+      <tbody>
+        <tr><td>Animasi</td><td><span class="status" [class.rendah]="!animasi">{{ animasi ? 'Aktif' : 'Nonaktif' }}</span></td></tr>
+        <tr><td>Mode ringkas</td><td><span class="status" [class.rendah]="!ringkas">{{ ringkas ? 'Aktif' : 'Nonaktif' }}</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="card page-card sesi-card" *ngIf="pengguna">
+  <div class="grow">
+    <h3>🔐 Sesi Login</h3>
+    <p>Masuk sebagai <b>{{ pengguna.namaLengkap }}</b> ({{ pengguna.username }}) · peran <span class="badge">{{ pengguna.role }}</span></p>
+  </div>
+  <button class="danger btn-logout" (click)="logout()">Logout</button>
+</div>
