@@ -2,13 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Kategori, KategoriRequest, Produk, ProdukRequest } from '../models/models';
+import { Kategori, KategoriRequest, PermintaanProduk, Produk, ProdukRequest } from '../models/models';
 import * as XLSX from 'xlsx';
 
 @Injectable({ providedIn: 'root' })
 export class ProdukService {
   private readonly apiUrl = `${environment.apiUrl}/produk`;
   private readonly kategoriUrl = `${environment.apiUrl}/kategori`;
+  private readonly permintaanUrl = `${environment.apiUrl}/permintaan`;
 
   constructor(private http: HttpClient) {}
 
@@ -49,6 +50,28 @@ export class ProdukService {
 
   deleteKategori(id: number): Observable<void> {
     return this.http.delete<void>(`${this.kategoriUrl}/${id}`);
+  }
+
+  // --- Permintaan persetujuan (guest mengajukan, administrator ACC/tolak) ---
+
+  createPermintaan(request: ProdukRequest): Observable<PermintaanProduk> {
+    return this.http.post<PermintaanProduk>(this.permintaanUrl, request);
+  }
+
+  getPermintaan(): Observable<PermintaanProduk[]> {
+    return this.http.get<PermintaanProduk[]>(this.permintaanUrl);
+  }
+
+  getJumlahMenunggu(): Observable<{ jumlah: number }> {
+    return this.http.get<{ jumlah: number }>(`${this.permintaanUrl}/jumlah-menunggu`);
+  }
+
+  setujuiPermintaan(id: number): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.permintaanUrl}/${id}/setujui`, {});
+  }
+
+  tolakPermintaan(id: number): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.permintaanUrl}/${id}/tolak`, {});
   }
 
   /** Unduh data produk sebagai file Excel (.xlsx) dengan dua sheet: Produk dan Ringkasan. */
