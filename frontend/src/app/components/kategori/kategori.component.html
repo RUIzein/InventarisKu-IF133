@@ -8,9 +8,10 @@
 
 <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
 <p class="success" *ngIf="suksesMessage">✓ {{ suksesMessage }}</p>
+<p class="loading" *ngIf="!isAdmin">👀 Mode Guest: hanya bisa melihat. Tambah/ubah/hapus perlu izin administrator.</p>
 <p class="loading" *ngIf="loading">⏳ Memuat data dari API...</p>
 
-<div class="card page-card form-kategori">
+<div class="card page-card form-kategori" *ngIf="isAdmin">
   <h3>{{ editId ? '✏️ Ubah Kategori' : '＋ Tambah Kategori' }}</h3>
   <form (ngSubmit)="simpan()" #formRef="ngForm">
     <div class="form-row">
@@ -49,8 +50,8 @@
       <div><b>{{ nilaiKategori(k.id) | currency:'IDR':'symbol':'1.0-0':'id' }}</b><small>Nilai Stok</small></div>
     </div>
     <div class="kategori-actions">
-      <button class="secondary" (click)="mulaiUbah(k)">✏️ Ubah</button>
-      <button class="danger" (click)="hapus(k)">🗑️ Hapus</button>
+      <button *ngIf="isAdmin" class="secondary" (click)="mulaiUbah(k)">✏️ Ubah</button>
+      <button *ngIf="isAdmin" class="danger" (click)="hapus(k)">🗑️ Hapus</button>
     </div>
   </div>
   <p class="empty" *ngIf="kategori.length === 0">Belum ada kategori. Tambahkan lewat form di atas.</p>

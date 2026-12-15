@@ -24,6 +24,8 @@ export class KategoriComponent implements OnInit {
 
   constructor(private produkService: ProdukService) {}
 
+  get isAdmin(): boolean { const u = localStorage.getItem('inventarisku_user'); return !!u && JSON.parse(u).role === 'Admin'; }
+
   ngOnInit(): void { this.muat(); }
 
   muat(): void {
