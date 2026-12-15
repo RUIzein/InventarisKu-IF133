@@ -39,6 +39,20 @@ export interface ProdukRequest {
   kategoriId: number;
 }
 
+export interface PermintaanProduk {
+  id: number;
+  nama: string;
+  kode: string;
+  stok: number;
+  harga: number;
+  deskripsi?: string;
+  kategoriId: number;
+  kategoriNama: string;
+  status: string; // Menunggu | Disetujui | Ditolak
+  diajukanOleh: string;
+  dibuatPada: string;
+}
+
 export interface KategoriRequest {
   nama: string;
   deskripsi?: string;
