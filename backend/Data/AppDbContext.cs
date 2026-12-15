@@ -11,6 +11,7 @@ public class AppDbContext : DbContext
     public DbSet<User> Users => Set<User>();
     public DbSet<Kategori> Kategori => Set<Kategori>();
     public DbSet<Produk> Produk => Set<Produk>();
+    public DbSet<PermintaanProduk> PermintaanProduk => Set<PermintaanProduk>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -20,11 +21,18 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<User>().HasIndex(u => u.Username).IsUnique();
         modelBuilder.Entity<Produk>().HasIndex(p => p.Kode).IsUnique();
         modelBuilder.Entity<Produk>().Property(p => p.Harga).HasColumnType("TEXT");
+        modelBuilder.Entity<PermintaanProduk>().Property(p => p.Harga).HasColumnType("TEXT");
 
         // Relasi Kategori 1-N Produk; kategori tidak bisa dihapus selama masih dipakai.
         modelBuilder.Entity<Produk>()
             .HasOne(p => p.Kategori)
             .WithMany(k => k.Produk)
+            .HasForeignKey(p => p.KategoriId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<PermintaanProduk>()
+            .HasOne(p => p.Kategori)
+            .WithMany()
             .HasForeignKey(p => p.KategoriId)
             .OnDelete(DeleteBehavior.Restrict);
 
