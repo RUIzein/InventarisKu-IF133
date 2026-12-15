@@ -4,7 +4,7 @@
     <h2>🗂️ Produk</h2>
     <p>{{ produk.length }} produk · {{ totalStok }} unit stok · nilai {{ totalNilai | currency:'IDR':'symbol':'1.0-0':'id' }}</p>
   </div>
-  <button *ngIf="isAdmin" class="btn-tambah" (click)="tambah()">＋ Tambah Produk</button>
+  <button class="btn-tambah" (click)="tambah()">＋ Tambah Produk</button>
 </div>
 
 <div class="filters card">
