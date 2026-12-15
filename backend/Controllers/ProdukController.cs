@@ -56,6 +56,8 @@ public class ProdukController : ControllerBase
         return Ok(ToResponse(produk));
     }
 
+    [Authorize(Roles = "Admin")]
+
     [HttpPost]
     public async Task<ActionResult<ProdukResponse>> Create([FromBody] ProdukRequest request)
     {
@@ -83,6 +85,8 @@ public class ProdukController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = produk.Id }, ToResponse(produk));
     }
 
+    [Authorize(Roles = "Admin")]
+
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, [FromBody] ProdukRequest request)
     {
@@ -106,6 +110,8 @@ public class ProdukController : ControllerBase
         await _db.SaveChangesAsync();
         return NoContent();
     }
+
+    [Authorize(Roles = "Admin")]
 
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
