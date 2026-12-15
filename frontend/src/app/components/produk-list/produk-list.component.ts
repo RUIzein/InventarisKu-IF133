@@ -189,14 +189,8 @@ export class ProdukListComponent implements OnInit {
   }
 
   tambah(): void {
-    if (this.isAdmin) { this.router.navigate(['/produk/tambah']); return; }
-    // Guest boleh menambah barang dengan izin administrator (password administrator).
-    const izin = prompt('Tambah barang perlu izin administrator. Masukkan password administrator:');
-    if (!izin) return;
-    this.auth.login({ username: 'admin', password: izin }).subscribe({
-      next: () => this.router.navigate(['/produk/tambah']),
-      error: () => { this.errorMessage = 'Izin ditolak: password administrator salah.'; }
-    });
+    // Guest mengisi form lalu permintaannya menunggu persetujuan administrator.
+    this.router.navigate(['/produk/tambah']);
   }
 
   ubah(id: number): void {
