@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ProdukService } from '../../services/produk.service';
+import { AuthService } from '../../services/auth.service';
 import { Kategori, ProdukRequest } from '../../models/models';
 
 @Component({
@@ -14,10 +15,12 @@ export class ProdukFormComponent implements OnInit {
   kategori: Kategori[] = [];
   editId: number | null = null;
   errorMessage = '';
+  suksesMessage = '';
   loading = false;
 
   constructor(
     private produkService: ProdukService,
+    private auth: AuthService,
     private route: ActivatedRoute,
     private router: Router
   ) {}
@@ -43,8 +46,14 @@ export class ProdukFormComponent implements OnInit {
     }
   }
 
+  /** Guest hanya bisa mengajukan; produk masuk inventaris setelah di-ACC administrator. */
+  get isGuest(): boolean {
+    return !this.auth.isAdmin();
+  }
+
   get judul(): string {
-    return this.editId ? 'Ubah Produk' : 'Tambah Produk';
+    if (this.editId) return 'Ubah Produk';
+    return this.isGuest ? 'Tambah Produk (Perlu Persetujuan Admin)' : 'Tambah Produk';
   }
 
   onSubmit(): void {
@@ -52,12 +61,19 @@ export class ProdukFormComponent implements OnInit {
     this.loading = true;
     const request$: Observable<unknown> = this.editId
       ? this.produkService.updateProduk(this.editId, this.form)
-      : this.produkService.createProduk(this.form);
+      : this.isGuest
+        ? this.produkService.createPermintaan(this.form)
+        : this.produkService.createProduk(this.form);
 
     request$.subscribe({
       next: () => {
         this.loading = false;
-        this.router.navigate(['/produk']);
+        if (!this.editId && this.isGuest) {
+          this.suksesMessage = 'Permintaan terkirim, menunggu persetujuan administrator.';
+          setTimeout(() => this.router.navigate(['/dashboard']), 1800);
+        } else {
+          this.router.navigate(['/produk']);
+        }
       },
       error: (err: any) => {
         this.loading = false;
