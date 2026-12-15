@@ -4,7 +4,8 @@
     <h2>Dashboard Produk</h2>
     <p>Kelola, pantau, dan selesaikan kebutuhan stok barang.</p>
   </div>
-  <button class="btn-tambah" (click)="tambah()">＋ Tambah Produk</button>
+  <span *ngIf="!isAdmin" class="guest-note">👀 Mode Guest: hanya bisa melihat, perubahan perlu izin administrator.</span>
+  <button *ngIf="isAdmin" class="btn-tambah" (click)="tambah()">＋ Tambah Produk</button>
 </div>
 
 <section class="stats">
@@ -89,8 +90,8 @@
         <td><span class="status" [class.rendah]="item.stok <= 15">{{ item.stok <= 15 ? 'Stok Rendah' : 'Aman' }}</span></td>
         <td class="actions">
           <button class="secondary" (click)="bukaDetail(item)">👁️ Detail</button>
-          <button class="secondary" (click)="ubah(item.id)">✏️ Ubah</button>
-          <button class="danger" (click)="hapus(item)">🗑️ Hapus</button>
+          <button *ngIf="isAdmin" class="secondary" (click)="ubah(item.id)">✏️ Ubah</button>
+          <button *ngIf="isAdmin" class="danger" (click)="hapus(item)">🗑️ Hapus</button>
         </td>
       </tr>
       <tr *ngIf="produkTampil.length === 0">
@@ -127,8 +128,8 @@
       </div>
       <div class="modal-actions">
         <button class="secondary" (click)="tutupDetail()">Tutup</button>
-        <button class="danger" (click)="hapus(detail); tutupDetail()">🗑️ Hapus</button>
-        <button (click)="ubah(detail.id)">✏️ Ubah Produk</button>
+        <button *ngIf="isAdmin" class="danger" (click)="hapus(detail); tutupDetail()">🗑️ Hapus</button>
+        <button *ngIf="isAdmin" (click)="ubah(detail.id)">✏️ Ubah Produk</button>
       </div>
     </div>
   </div>

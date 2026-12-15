@@ -24,6 +24,8 @@ export class ProdukListComponent implements OnInit {
     private router: Router
   ) {}
 
+  get isAdmin(): boolean { const u = localStorage.getItem('inventarisku_user'); return !!u && JSON.parse(u).role === 'Admin'; }
+
   get inisial(): string {
     return (this.namaPengguna || '?').trim().charAt(0).toUpperCase();
   }
