@@ -36,6 +36,13 @@ public class AppDbContext : DbContext
             PasswordHash = PasswordHasher.Hash("admin123"),
             NamaLengkap = "Administrator",
             Role = "Admin"
+        }, new User
+        {
+            Id = 2,
+            Username = "guest",
+            PasswordHash = PasswordHasher.Hash("guest123"),
+            NamaLengkap = "Tamu (Guest)",
+            Role = "Guest"
         });
 
         modelBuilder.Entity<Kategori>().HasData(
