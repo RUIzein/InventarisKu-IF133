@@ -11,6 +11,7 @@ import { TimComponent } from './components/tim/tim.component';
 import { ModulComponent } from './components/modul/modul.component';
 import { ToolsComponent } from './components/tools/tools.component';
 import { PengaturanComponent } from './components/pengaturan/pengaturan.component';
+import { PersetujuanComponent } from './components/persetujuan/persetujuan.component';
 import { AuthGuard } from './guards/auth.guard';
 
 const routes: Routes = [
@@ -30,7 +31,8 @@ const routes: Routes = [
       { path: 'tim', component: TimComponent },
       { path: 'modul', component: ModulComponent },
       { path: 'tools', component: ToolsComponent },
-      { path: 'pengaturan', component: PengaturanComponent }
+      { path: 'pengaturan', component: PengaturanComponent },
+      { path: 'persetujuan', component: PersetujuanComponent }
     ]
   },
   { path: '**', redirectTo: 'dashboard' }

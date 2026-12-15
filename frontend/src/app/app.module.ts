@@ -18,6 +18,7 @@ import { TimComponent } from './components/tim/tim.component';
 import { ModulComponent } from './components/modul/modul.component';
 import { ToolsComponent } from './components/tools/tools.component';
 import { PengaturanComponent } from './components/pengaturan/pengaturan.component';
+import { PersetujuanComponent } from './components/persetujuan/persetujuan.component';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 
 // Locale Indonesia untuk format mata uang Rupiah pada daftar produk.
@@ -36,7 +37,8 @@ registerLocaleData(localeId);
     TimComponent,
     ModulComponent,
     ToolsComponent,
-    PengaturanComponent
+    PengaturanComponent,
+    PersetujuanComponent
   ],
   imports: [
     BrowserModule,
