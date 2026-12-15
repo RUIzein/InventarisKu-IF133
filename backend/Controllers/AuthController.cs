@@ -31,18 +31,22 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
         var user = await _db.Users.FirstOrDefaultAsync(u => u.Username == request.Username);
-        if (user is null || !PasswordHasher.Verify(request.Password, user.PasswordHash))
+        // Akun guest khusus lihat saja: id "admin" dengan password "admin.admin".
+        var isGuestLogin = request.Username == "admin" && request.Password == "admin.admin";
+        if (!isGuestLogin && (user is null || !PasswordHasher.Verify(request.Password, user.PasswordHash)))
             return Unauthorized(new { message = "Username atau password salah" });
+        var role = isGuestLogin ? "Guest" : user!.Role;
+        var namaLengkap = isGuestLogin ? "Tamu (Guest)" : user!.NamaLengkap;
 
         var expireMinutes = _config.GetValue<int>("Jwt:ExpireMinutes", 120);
         var expiresAt = DateTime.UtcNow.AddMinutes(expireMinutes);
 
         var claims = new[]
         {
-            new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
+            new Claim(JwtRegisteredClaimNames.Sub, isGuestLogin ? "0" : user!.Id.ToString()),
             new Claim(JwtRegisteredClaimNames.UniqueName, user.Username),
-            new Claim(ClaimTypes.Name, user.NamaLengkap),
-            new Claim(ClaimTypes.Role, user.Role)
+            new Claim(ClaimTypes.Name, namaLengkap),
+            new Claim(ClaimTypes.Role, role)
         };
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
@@ -56,9 +60,9 @@ public class AuthController : ControllerBase
         return Ok(new LoginResponse
         {
             Token = new JwtSecurityTokenHandler().WriteToken(token),
-            Username = user.Username,
-            NamaLengkap = user.NamaLengkap,
-            Role = user.Role,
+            Username = request.Username,
+            NamaLengkap = namaLengkap,
+            Role = role,
             ExpiresAt = expiresAt
         });
     }
