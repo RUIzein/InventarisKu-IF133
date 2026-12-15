@@ -82,6 +82,18 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
+    // Pastikan akun guest (read-only) ada juga di database lama.
+    if (!db.Users.Any(u => u.Username == "guest"))
+    {
+        db.Users.Add(new InventarisKu.Api.Models.User
+        {
+            Username = "guest",
+            PasswordHash = InventarisKu.Api.Services.PasswordHasher.Hash("guest123"),
+            NamaLengkap = "Tamu (Guest)",
+            Role = "Guest"
+        });
+        db.SaveChanges();
+    }
 }
 
 if (app.Environment.IsDevelopment())
