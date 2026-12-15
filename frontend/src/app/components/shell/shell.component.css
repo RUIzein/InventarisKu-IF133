@@ -1,1 +1,8 @@
 /* Gaya shell memakai kelas bersama di styles.css. */
+.sidebar .count.badge-notif { background: #dc2626; }
+.bell { position: relative; text-decoration: none; }
+.bell-badge {
+  position: absolute; top: -7px; right: -10px; min-width: 18px; height: 18px;
+  padding: 0 5px; border-radius: 999px; background: #dc2626; color: #fff;
+  font-size: 11px; font-weight: 800; line-height: 18px; text-align: center;
+}

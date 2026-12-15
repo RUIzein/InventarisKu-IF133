@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ProdukService } from '../../services/produk.service';
@@ -9,10 +9,12 @@ import { ProdukService } from '../../services/produk.service';
   templateUrl: './shell.component.html',
   styleUrls: ['./shell.component.css']
 })
-export class ShellComponent implements OnInit {
+export class ShellComponent implements OnInit, OnDestroy {
   namaPengguna = '';
   jumlahProduk = 0;
   kataKunci = '';
+  jumlahMenunggu = 0;
+  private timerMenunggu: ReturnType<typeof setInterval> | null = null;
 
   constructor(
     private auth: AuthService,
@@ -28,6 +30,26 @@ export class ShellComponent implements OnInit {
     this.produkService.getProduk().subscribe({
       next: data => (this.jumlahProduk = data.length),
       error: () => (this.jumlahProduk = 0)
+    });
+    // Badge notifikasi permintaan guest yang menunggu ACC (khusus administrator).
+    if (this.isAdmin) {
+      this.muatJumlahMenunggu();
+      this.timerMenunggu = setInterval(() => this.muatJumlahMenunggu(), 15000);
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.timerMenunggu) clearInterval(this.timerMenunggu);
+  }
+
+  get isAdmin(): boolean {
+    return this.auth.isAdmin();
+  }
+
+  private muatJumlahMenunggu(): void {
+    this.produkService.getJumlahMenunggu().subscribe({
+      next: data => (this.jumlahMenunggu = data.jumlah),
+      error: () => (this.jumlahMenunggu = 0)
     });
   }
 

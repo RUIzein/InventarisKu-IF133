@@ -13,6 +13,7 @@
       <a routerLink="/modul" routerLinkActive="active">🧩 Modul</a>
       <a routerLink="/tools" routerLinkActive="active">🛠️ Tools</a>
       <a routerLink="/pengaturan" routerLinkActive="active">⚙️ Pengaturan</a>
+      <a *ngIf="isAdmin" routerLink="/persetujuan" routerLinkActive="active">✅ Persetujuan <span class="count badge-notif" *ngIf="jumlahMenunggu > 0">{{ jumlahMenunggu }}</span></a>
     </nav>
     <div class="side-help">
       <b>🎧 Butuh bantuan?</b>
@@ -29,7 +30,7 @@
         <kbd>⌘K</kbd>
       </div>
       <div class="top-user">
-        <span class="bell">🔔</span>
+        <a *ngIf="isAdmin" routerLink="/persetujuan" class="bell" title="Permintaan menunggu persetujuan">🔔<span class="bell-badge" *ngIf="jumlahMenunggu > 0">{{ jumlahMenunggu }}</span></a>
         <span class="avatar">{{ inisial }}</span>
         <b>{{ namaPengguna }}</b>
         <button class="secondary" (click)="logout()">Logout</button>
