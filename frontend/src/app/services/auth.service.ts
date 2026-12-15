@@ -43,6 +43,10 @@ export class AuthService {
     return raw ? JSON.parse(raw) : null;
   }
 
+  isAdmin(): boolean {
+    return this.getUser()?.role === 'Admin';
+  }
+
   getNamaLengkap(): string {
     const raw = localStorage.getItem(this.userKey);
     return raw ? (JSON.parse(raw).namaLengkap as string) : '';
