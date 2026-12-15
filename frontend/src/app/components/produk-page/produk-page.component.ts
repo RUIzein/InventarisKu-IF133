@@ -10,6 +10,8 @@ import { Kategori, Produk } from '../../models/models';
   styleUrls: ['./produk-page.component.css']
 })
 export class ProdukPageComponent implements OnInit {
+  get isAdmin(): boolean { const u = localStorage.getItem('inventarisku_user'); return !!u && JSON.parse(u).role === 'Admin'; }
+
   produk: Produk[] = [];
   kategori: Kategori[] = [];
   search = '';
