@@ -5,7 +5,7 @@
     <p>Kelola, pantau, dan selesaikan kebutuhan stok barang.</p>
   </div>
   <span *ngIf="!isAdmin" class="guest-note">👀 Mode Guest: hanya bisa melihat, perubahan perlu izin administrator.</span>
-  <button *ngIf="isAdmin" class="btn-tambah" (click)="tambah()">＋ Tambah Produk</button>
+  <button class="btn-tambah" (click)="tambah()">＋ Tambah Produk</button>
 </div>
 
 <section class="stats">

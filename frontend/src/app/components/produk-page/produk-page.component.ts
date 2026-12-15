@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProdukService } from '../../services/produk.service';
+import { AuthService } from '../../services/auth.service';
 import { Kategori, Produk } from '../../models/models';
 
 /** Halaman Produk: tabel lengkap + pencarian + filter + modal detail. */
@@ -23,7 +24,8 @@ export class ProdukPageComponent implements OnInit {
   constructor(
     private produkService: ProdukService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private auth: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -68,7 +70,15 @@ export class ProdukPageComponent implements OnInit {
   get nilaiDetail(): number { return this.detail ? this.detail.stok * this.detail.harga : 0; }
   get persenStokDetail(): number { return this.detail ? this.persenBar(this.detail.stok) : 0; }
 
-  tambah(): void { this.router.navigate(['/produk/tambah']); }
+  tambah(): void {
+    if (this.isAdmin) { this.router.navigate(['/produk/tambah']); return; }
+    const izin = prompt('Tambah barang perlu izin administrator. Masukkan password administrator:');
+    if (!izin) return;
+    this.auth.login({ username: 'admin', password: izin }).subscribe({
+      next: () => this.router.navigate(['/produk/tambah']),
+      error: () => { this.errorMessage = 'Izin ditolak: password administrator salah.'; }
+    });
+  }
   ubah(id: number): void { this.router.navigate(['/produk/ubah', id]); }
 
   hapus(item: Produk): void {
