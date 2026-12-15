@@ -1,17 +1,17 @@
 .pengguna-card { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
 .pengguna-card .grow { flex: 1; }
-.pengguna-card small { display: block; color: #94a3b8; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; }
+.pengguna-card small { display: block; color: #94a3b8; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; }
 .pengguna-card b { font-size: 20px; margin-right: 10px; }
 .avatar.besar { width: 60px; height: 60px; font-size: 21px; }
 .username { color: #94a3b8; margin-left: 8px; font-size: 13.5px; }
 .tim-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .tim-card { text-align: center; animation: fadeUp .55s ease both; transition: transform .2s ease, box-shadow .2s ease; }
-.tim-card:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(15,23,42,.14); }
+.tim-card:hover { transform: translateY(-2px); border-color: #cbd5e1; box-shadow: 0 4px 16px rgba(15,23,42,.08); }
 .tim-avatar {
   width: 76px; height: 76px; margin: 4px auto 16px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 25px; font-weight: 800;
-  box-shadow: 0 14px 30px rgba(15,23,42,.25);
+  color: #fff; font-size: 25px; font-weight: 700;
+  box-shadow: none;
 }
 .tim-card b { display: block; font-size: 17.5px; }
 .peran { display: block; font-weight: 700; font-size: 13.5px; margin: 6px 0 10px; }

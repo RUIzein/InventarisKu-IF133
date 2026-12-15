@@ -1,8 +1,8 @@
 .modul-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .modul-card { animation: fadeUp .55s ease both; transition: transform .2s ease, box-shadow .2s ease; display: flex; flex-direction: column; }
-.modul-card:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(15,23,42,.14); }
+.modul-card:hover { transform: translateY(-2px); border-color: #cbd5e1; box-shadow: 0 4px 16px rgba(15,23,42,.08); }
 .modul-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.modul-ikon { width: 54px; height: 54px; font-size: 25px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+.modul-ikon { width: 54px; height: 54px; font-size: 25px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
 .modul-card b { font-size: 16.5px; }
 .modul-card p { color: #64748b; font-size: 13.5px; line-height: 1.65; flex: 1; margin: 8px 0 16px; }
 .modul-link { font-weight: 700; font-size: 14px; text-decoration: none; }

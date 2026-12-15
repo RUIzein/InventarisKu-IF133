@@ -15,11 +15,6 @@
       <a routerLink="/pengaturan" routerLinkActive="active">⚙️ Pengaturan</a>
       <a *ngIf="isAdmin" routerLink="/persetujuan" routerLinkActive="active">✅ Persetujuan <span class="count badge-notif" *ngIf="jumlahMenunggu > 0">{{ jumlahMenunggu }}</span></a>
     </nav>
-    <div class="side-help">
-      <b>🎧 Butuh bantuan?</b>
-      <p>Hubungi administrator untuk dukungan.</p>
-      <button (click)="tambah()">＋ Tambah Produk</button>
-    </div>
   </aside>
 
   <div class="content">

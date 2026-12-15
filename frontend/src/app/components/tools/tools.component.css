@@ -1,10 +1,10 @@
 .hasil {
-  margin-top: 22px; padding: 20px; border-radius: 16px; text-align: center;
-  background: linear-gradient(135deg, #f0fdfa, #eef2ff); border: 1px solid #dbeafe;
+  margin-top: 22px; padding: 20px; border-radius: 12px; text-align: center;
+  background: #f8fafc; border: 1px solid #e2e8f0;
 }
 .hasil small { display: block; color: #64748b; margin-bottom: 6px; }
-.hasil b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 12px; }
-.sehat-angka { font-size: 46px; font-weight: 800; letter-spacing: -.03em; color: #16a34a; }
+.hasil b { display: block; font-size: 30px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 12px; }
+.sehat-angka { font-size: 46px; font-weight: 700; letter-spacing: -.03em; color: #16a34a; }
 .sehat-info { color: #64748b; line-height: 1.65; }
 .export-card { display: flex; align-items: center; gap: 22px; margin-top: 16px; }
 .export-card .grow { flex: 1; }
