@@ -29,4 +29,10 @@ export class LoginComponent {
       }
     });
   }
+
+  loginGuest(): void {
+    this.username = 'admin';
+    this.password = 'admin.admin';
+    this.onSubmit();
+  }
 }
