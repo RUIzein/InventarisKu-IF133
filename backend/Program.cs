@@ -82,6 +82,21 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
+    // Tabel permintaan persetujuan untuk database lama (EnsureCreated tidak menambah tabel baru).
+    db.Database.ExecuteSqlRaw(@"
+        CREATE TABLE IF NOT EXISTS PermintaanProduk (
+            Id INTEGER NOT NULL CONSTRAINT PK_PermintaanProduk PRIMARY KEY AUTOINCREMENT,
+            Nama TEXT NOT NULL,
+            Kode TEXT NOT NULL,
+            Stok INTEGER NOT NULL,
+            Harga TEXT NOT NULL,
+            Deskripsi TEXT NULL,
+            Status TEXT NOT NULL,
+            DiajukanOleh TEXT NOT NULL,
+            DibuatPada TEXT NOT NULL,
+            KategoriId INTEGER NOT NULL,
+            CONSTRAINT FK_PermintaanProduk_Kategori_KategoriId FOREIGN KEY (KategoriId) REFERENCES Kategori (Id) ON DELETE RESTRICT
+        );");
     // Pastikan akun guest (read-only) ada juga di database lama.
     if (!db.Users.Any(u => u.Username == "guest"))
     {
