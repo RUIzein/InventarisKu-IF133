@@ -1,28 +1,87 @@
 <div class="login-wrap">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
   <div class="login-card">
     <div class="login-side">
-      <div class="logo">📦</div>
-      <h1>InventarisKu</h1>
-      <p>Kelola stok barang kantor dan gudang dalam satu tempat. Cepat, rapi, dan terpantau.</p>
-      <ul>
-        <li>✓ Data produk &amp; kategori terpusat</li>
-        <li>✓ Login aman dengan token JWT</li>
-        <li>✓ Pencarian dan filter real-time</li>
+      <div class="side-glow"></div>
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/>
+            <path d="M3 8l9 5 9-5"/>
+            <path d="M12 13v8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">InventarisKu</span>
+          <span class="brand-tag">Manajemen Inventaris</span>
+        </div>
+      </div>
+
+      <h1>Kelola stok barang<br>tanpa ribet.</h1>
+      <p class="side-desc">Data produk, kategori, dan laporan inventaris kantor &amp; gudang dalam satu tempat — cepat, rapi, dan selalu terpantau.</p>
+
+      <ul class="features">
+        <li>
+          <span class="feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <span><b>Inventaris terpusat</b><small>Produk &amp; kategori dalam satu dashboard</small></span>
+        </li>
+        <li>
+          <span class="feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 11.5l2 2 4-4.5"/></svg>
+          </span>
+          <span><b>Persetujuan administrator</b><small>Penambahan barang tamu menunggu ACC</small></span>
+        </li>
+        <li>
+          <span class="feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+          </span>
+          <span><b>Laporan &amp; ekspor Excel</b><small>Statistik stok dan nilai inventaris real-time</small></span>
+        </li>
       </ul>
+
+      <div class="side-foot">
+        <span class="dot"></span> Login aman dengan token JWT
+      </div>
     </div>
+
     <div class="login-form">
-      <h2>Selamat datang 👋</h2>
-      <p class="subtitle">Masuk untuk mengelola inventaris barang</p>
+      <div class="form-head">
+        <h2>Selamat datang kembali</h2>
+        <p class="subtitle">Masuk untuk mengelola inventaris barang</p>
+      </div>
+
       <form (ngSubmit)="onSubmit()" #form="ngForm">
         <label for="username">Username</label>
-        <input id="username" name="username" [(ngModel)]="username" required autocomplete="username" placeholder="mis. admin">
+        <div class="field">
+          <span class="field-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          </span>
+          <input id="username" name="username" [(ngModel)]="username" required autocomplete="username" placeholder="Masukkan username">
+        </div>
+
         <label for="password">Password</label>
-        <input id="password" name="password" type="password" [(ngModel)]="password" required autocomplete="current-password" placeholder="••••••••">
+        <div class="field">
+          <span class="field-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </span>
+          <input id="password" name="password" type="password" [(ngModel)]="password" required autocomplete="current-password" placeholder="Masukkan password">
+        </div>
+
         <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
-        <button type="submit" [disabled]="form.invalid || loading">
-          {{ loading ? 'Memproses...' : 'Login →' }}
+
+        <button type="submit" class="btn-login" [disabled]="form.invalid || loading">
+          <span class="spinner" *ngIf="loading"></span>
+          <span>{{ loading ? 'Memproses...' : 'Login' }}</span>
+          <svg *ngIf="!loading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
         </button>
       </form>
+
+      <p class="form-foot">InventarisKu · Sistem manajemen inventaris</p>
     </div>
   </div>
 </div>
