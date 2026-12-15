@@ -1,0 +1,58 @@
+<div class="page-head">
+  <div>
+    <small class="crumb">ADMINISTRATOR</small>
+    <h2>✅ Persetujuan</h2>
+    <p>{{ menunggu.length }} permintaan menunggu ACC · {{ riwayat.length }} riwayat</p>
+  </div>
+</div>
+
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p class="success" *ngIf="suksesMessage">✓ {{ suksesMessage }}</p>
+<p class="loading" *ngIf="loading">⏳ Memuat permintaan dari API...</p>
+
+<section *ngIf="!loading">
+  <h3 class="section-title">🔔 Menunggu Persetujuan</h3>
+  <div class="card empty" *ngIf="menunggu.length === 0">Tidak ada permintaan yang menunggu. 🎉</div>
+  <div class="permintaan-grid">
+    <article class="card permintaan-card" *ngFor="let p of menunggu">
+      <div class="permintaan-head">
+        <div class="grow">
+          <b>{{ p.nama }}</b>
+          <small>{{ p.kode }} · {{ p.kategoriNama }}</small>
+        </div>
+        <span class="badge menunggu">Menunggu</span>
+      </div>
+      <p class="deskripsi" *ngIf="p.deskripsi">{{ p.deskripsi }}</p>
+      <div class="permintaan-stats">
+        <div><b>{{ p.stok }}</b><small>Stok</small></div>
+        <div><b>{{ p.harga | currency:'IDR':'symbol':'1.0-0':'id' }}</b><small>Harga</small></div>
+        <div><b>{{ p.stok * p.harga | currency:'IDR':'symbol':'1.0-0':'id' }}</b><small>Nilai</small></div>
+      </div>
+      <p class="meta">Diajukan oleh <b>{{ p.diajukanOleh }}</b> · {{ p.dibuatPada | date:'dd MMM yyyy HH:mm' }}</p>
+      <div class="permintaan-actions">
+        <button (click)="setujui(p)" [disabled]="memprosesId === p.id">✅ Setujui (ACC)</button>
+        <button class="danger" (click)="tolak(p)" [disabled]="memprosesId === p.id">✖ Tolak</button>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="section-title" *ngIf="riwayat.length > 0">🗂️ Riwayat</h3>
+  <div class="card table-card" *ngIf="riwayat.length > 0">
+    <table>
+      <thead>
+        <tr><th>Produk</th><th>Kategori</th><th>Stok</th><th>Harga</th><th>Diajukan Oleh</th><th>Tanggal</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of riwayat">
+          <td><b>{{ p.nama }}</b><br><small>{{ p.kode }}</small></td>
+          <td>{{ p.kategoriNama }}</td>
+          <td>{{ p.stok }}</td>
+          <td>{{ p.harga | currency:'IDR':'symbol':'1.0-0':'id' }}</td>
+          <td>{{ p.diajukanOleh }}</td>
+          <td>{{ p.dibuatPada | date:'dd MMM yyyy' }}</td>
+          <td><span class="badge" [class.disetujui]="p.status === 'Disetujui'" [class.ditolak]="p.status === 'Ditolak'">{{ p.status }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
